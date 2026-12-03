@@ -1,15 +1,21 @@
 #include "CryptoManager.h"
-#include "AesCipher.h"
 #include <fstream>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
+#include <vector>
+
+namespace Tools {
+    std::vector<std::filesystem::path> getFiles(
+        const std::filesystem::path& folder
+    );
+}
 
 // в конструкторе создаем 
-CryptoManager::CryptoManager() : cipher_(std::make_unique<AesCipher>()) {}
+CryptoManager::CryptoManager(std::unique_ptr<ICipher> cipher): cipher_(std::move(cipher)) {}
 
-CryptoManager& CryptoManager::instance() {
-    static CryptoManager inst;
+CryptoManager& CryptoManager::instance(std::unique_ptr<ICipher> cipher) {
+    static CryptoManager inst(std::move(cipher));
     return inst;
 }
 
@@ -20,7 +26,7 @@ void CryptoManager::process(const std::filesystem::path& folder, const std::stri
     if (!std::filesystem::is_directory(folder))
         throw std::runtime_error("папка не найдена: " + folder.string());
 
-    for (const auto& file : walker_.files(folder)) {
+    for (const auto& file : Tools::getFiles(folder)) {
         // открываем поток на чтение файла
         std::ifstream in(file, std::ios::binary);
 

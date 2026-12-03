@@ -7,7 +7,7 @@
 class CryptoManager {
     public:
         // статический метод, через который получим единственный экземпляр ( он вернет ссылку а не копию )
-        static CryptoManager& instance();
+        static CryptoManager& instance(std::unique_ptr<ICipher> cipher);
 
         // необходимо для единственного экземпляра, 
         CryptoManager(const CryptoManager&) = delete; //запрещаем явное копирование 
