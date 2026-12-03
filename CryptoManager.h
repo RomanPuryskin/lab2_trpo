@@ -1,7 +1,7 @@
 #pragma once
-#include "DirectoryWalker.h"
 #include "ICipher.h"
 #include <memory>
+#include <filesystem>
 
 // Singleton: шифрование/дешифрование папки со всеми вложенными файлами.
 class CryptoManager {
@@ -20,11 +20,10 @@ class CryptoManager {
 
     private:
         // конструктор приватный, так как не сможем просто создать еще один екземпляр класса
-        CryptoManager();
+        explicit CryptoManager(std::unique_ptr<ICipher> cipher);
 
         void process(const std::filesystem::path& folder, const std::string& password, bool encrypt);
 
         // указатель уникальный, чтобы нельзя было скопировать ( согласуется с запретом на копирование менеджера)
         std::unique_ptr<ICipher> cipher_;
-        DirectoryWalker walker_;
 };
