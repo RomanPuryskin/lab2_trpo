@@ -1,0 +1,1 @@
+/usr/bin/clang++ -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/foldercrypt.dir/main.cpp.o CMakeFiles/foldercrypt.dir/AesCipher.cpp.o CMakeFiles/foldercrypt.dir/CryptoManager.cpp.o CMakeFiles/foldercrypt.dir/Tools.cpp.o -o foldercrypt  /opt/homebrew/opt/cryptopp/lib/libcryptopp.dylib

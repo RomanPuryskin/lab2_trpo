@@ -23,7 +23,7 @@ namespace {
     // byte в Crypto++ это unsigned char (мы передаем просто указатель на соль)
     CryptoPP::SecByteBlock makeKey(const std::string& password, const CryptoPP::byte* salt) {
 
-        // DeriveKey принимает пароль как массив byte, а string хранит как массив char, поэтому создадим буфер и перекопируем туда пароль посимвольно
+        // метод DeriveKey принимает пароль как массив byte, а string хранит как массив char, поэтому создадим буфер и перекопируем туда пароль посимвольно
         CryptoPP::SecByteBlock pass(password.size());
         std::copy(password.begin(), password.end(), pass.begin());  // char -> byte
 
